@@ -225,6 +225,11 @@ function getDpr() {
   return Math.min(window.devicePixelRatio || 1, 2);
 }
 
+function getPointScale() {
+  const minDim = Math.min(window.innerWidth, window.innerHeight);
+  return Math.max(0.38, Math.min(1.0, minDim / 760));
+}
+
 function showLoading(msg) {
   dom.loadingText.textContent = msg;
   dom.loadingPill.hidden = false;
@@ -249,7 +254,7 @@ function clearError() {
 // GPU uint16 normalized XYZ dequantization + spherical shading + sRGB->linear decode
 function createQuantizedPointsMaterial({ size, origin, span }) {
   const material = new THREE.PointsMaterial({
-    size: size * getDpr(),
+    size: size * getDpr() * getPointScale(),
     sizeAttenuation: false,
     vertexColors: true,
     color: 0xffffff,
@@ -689,9 +694,9 @@ function syncActiveLayerVisibility() {
 function syncActivePointSizes() {
   const s = state.activeScene;
   if (!s) return;
-  const dpr = getDpr();
-  if (s.colmapPoints) s.colmapPoints.material.size = COLMAP_POINT_SIZE * dpr;
-  if (s.depthPoints) s.depthPoints.material.size = DEPTH_POINT_SIZE * dpr;
+  const scale = getDpr() * getPointScale();
+  if (s.colmapPoints) s.colmapPoints.material.size = COLMAP_POINT_SIZE * scale;
+  if (s.depthPoints) s.depthPoints.material.size = DEPTH_POINT_SIZE * scale;
 }
 
 function updateTimelineUi() {

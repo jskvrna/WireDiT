@@ -677,11 +677,12 @@ function setCloudKeep(cloud, keep) {
 
 function syncPointSizes() {
   const dpr = getDpr();
-  const hScale = clamp(window.innerHeight / 720, 0.72, 1.15);
-  if (fullColmap) fullColmap.material.size = 4.0 * dpr * hScale;
-  if (fullDepth) fullDepth.material.size = 2.6 * dpr * hScale;
-  if (s1Cloud) s1Cloud.material.size = 4.5 * dpr * hScale;
-  if (s2Cloud) s2Cloud.material.size = 4.1 * dpr * hScale;
+  const minDim = Math.min(window.innerWidth, window.innerHeight);
+  const vScale = clamp(minDim / 720, 0.45, 1.15);
+  if (fullColmap) fullColmap.material.size = 4.0 * dpr * vScale;
+  if (fullDepth) fullDepth.material.size = 2.6 * dpr * vScale;
+  if (s1Cloud) s1Cloud.material.size = 4.5 * dpr * vScale;
+  if (s2Cloud) s2Cloud.material.size = 4.1 * dpr * vScale;
 }
 
 function computeDefaultStartCamera() {
