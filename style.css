@@ -584,15 +584,6 @@ footer .links {
 .recon-reset { position:absolute; top:10px; right:10px; border:1px solid var(--line); background:white; color:var(--ink); padding:6px 10px; border-radius:6px; cursor:pointer; }
 @media(max-width:600px){.recon-rail{padding:6px 3px}.recon-rail strong{font-size:.75rem}.recon-photos canvas{aspect-ratio:1.25;object-fit:cover}.recon-layout{grid-template-columns:22% minmax(0,1fr)}}
 
-.button-secondary {
-  background: #eef3ff;
-  color: #2345ad;
-  border: 1px solid #c9d7fb;
-}
-.button-secondary:hover {
-  background: #e1ebff;
-  color: #193bad;
-}
 .viewer-embed {
   background: #f7f8fa;
 }
