@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WireDiT — 3D Roof Wireframe Reconstruction</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="viewport" aria-label="Interactive 3D Viewport"></div>
+
+  <!-- Top floating control bar + WireDiT name below -->
+  <div class="top-stack">
+    <header class="top-bar panel" aria-label="Scene and layer controls">
+      <div id="scene-buttons" class="pill-group" role="group" aria-label="Select scene"></div>
+      <div class="bar-divider" aria-hidden="true"></div>
+      <div class="pill-group" role="group" aria-label="Toggle layers">
+        <button id="btn-colmap" class="toggle-btn is-active" type="button" aria-pressed="true">
+          <span class="dot dot-colmap" aria-hidden="true"></span><span data-i18n="colmap">COLMAP</span>
+        </button>
+        <button id="btn-depth" class="toggle-btn is-active" type="button" aria-pressed="true">
+          <span class="dot dot-depth" aria-hidden="true"></span><span data-i18n="depth">Depth</span>
+        </button>
+        <button id="btn-gt" class="toggle-btn" type="button" aria-pressed="false">
+          <span class="dot dot-gt" aria-hidden="true"></span><span data-i18n="gt">Ground Truth</span>
+        </button>
+        <button id="btn-pred" class="toggle-btn is-active" type="button" aria-pressed="true">
+          <span class="dot dot-pred" aria-hidden="true"></span><span data-i18n="pred">Prediction</span>
+        </button>
+      </div>
+    </header>
+    <div class="brand-name" aria-label="WireDiT">WireDiT</div>
+  </div>
+
+  <!-- Floating wireframe legend -->
+  <aside class="legend panel" aria-label="Wireframe color legend">
+    <div class="legend-item">
+      <span class="legend-line legend-pred" aria-hidden="true"></span>
+      <span data-i18n="pred">Prediction</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-line legend-gt" aria-hidden="true"></span>
+      <span data-i18n="gt">Ground Truth</span>
+    </div>
+  </aside>
+
+  <!-- Floating AI-generated scene preview card -->
+  <aside id="ai-card" class="ai-card panel" aria-label="AI-generated scene views" hidden>
+    <div class="ai-card-header">
+      <div class="ai-card-title-wrap">
+        <span class="ai-badge">AI</span>
+        <span class="ai-card-title" data-i18n="aiTitle">Scene Preview</span>
+      </div>
+      <button id="btn-ai-toggle" class="ai-toggle-btn" type="button" aria-expanded="true" title="Hide preview">Hide</button>
+    </div>
+    <div id="ai-card-body" class="ai-card-body">
+      <div id="ai-list" class="ai-list" role="list" aria-label="AI-generated views"></div>
+      <p class="ai-disclaimer" data-i18n="aiDisclaimer">
+        AI-generated images for showcase — original RGB images are not available in the dataset.
+      </p>
+    </div>
+  </aside>
+
+  <!-- Lightbox modal for enlarged AI preview -->
+  <div id="ai-lightbox" class="ai-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged AI scene preview" hidden>
+    <div class="ai-lightbox-inner panel">
+      <div class="ai-lightbox-head">
+        <div class="ai-card-title-wrap">
+          <span class="ai-badge" data-i18n="aiGenerated">AI Generated</span>
+          <span id="ai-lightbox-title" class="ai-card-title">Scene 1 · View 1 / 2</span>
+        </div>
+        <button id="btn-lightbox-close" class="ai-toggle-btn" type="button" aria-label="Close preview" data-i18n="close">&times; Close</button>
+      </div>
+      <div class="ai-lightbox-stage">
+        <button id="btn-lightbox-prev" class="lightbox-nav" type="button" aria-label="Previous view">&#8249;</button>
+        <img id="ai-lightbox-img" class="ai-lightbox-img" alt="Enlarged AI-generated showcase view" />
+        <button id="btn-lightbox-next" class="lightbox-nav" type="button" aria-label="Next view">&#8250;</button>
+      </div>
+      <p class="ai-disclaimer ai-disclaimer-lg" data-i18n="aiDisclaimerLg">
+        AI-generated showcase images synthesized from the 3D scene — original RGB photos are not available in the dataset.
+      </p>
+    </div>
+  </div>
+
+  <!-- Intro interaction hint (auto-hides on first camera move) -->
+  <div id="orbit-hint" class="orbit-hint panel" aria-hidden="true">
+    <svg class="orbit-hint-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="12" cy="12" rx="9" ry="4.5" />
+      <path d="M12 3a9 9 0 0 1 0 18" />
+      <path d="M15.5 16.2l2.3.5-.7-2.2" />
+    </svg>
+    <span data-i18n="orbitHint">Drag to rotate · Scroll or pinch to zoom</span>
+  </div>
+
+  <!-- Loading indicator -->
+  <div id="loading-pill" class="loading-pill panel" role="status" aria-live="polite" hidden>
+    <span class="spinner" aria-hidden="true"></span>
+    <span id="loading-text">Loading…</span>
+  </div>
+
+  <!-- Error toast -->
+  <div id="error-banner" class="error-banner" role="alert" hidden>
+    <span id="error-text" class="error-text"></span>
+    <button id="btn-error-close" class="error-close" type="button" aria-label="Dismiss error">&times;</button>
+  </div>
+
+  <!-- Bottom floating playback bar with large Play button + step slider -->
+  <section id="timeline-panel" class="timeline-panel panel" aria-label="Denoising playback" hidden>
+    <button id="btn-play" class="play-btn" type="button" aria-pressed="false" title="Play / Pause denoising (Space)">
+      <svg id="icon-play" class="play-icon" viewBox="0 0 20 20" width="22" height="22" aria-hidden="true">
+        <path d="M5.5 3.6a1 1 0 0 1 1.52-.85l9.7 6.4a1 1 0 0 1 0 1.7l-9.7 6.4A1 1 0 0 1 5.5 16.4V3.6z" fill="currentColor" />
+      </svg>
+      <svg id="icon-pause" class="play-icon" viewBox="0 0 20 20" width="22" height="22" aria-hidden="true" hidden>
+        <rect x="4.5" y="3.5" width="4" height="13" rx="1.2" fill="currentColor" />
+        <rect x="11.5" y="3.5" width="4" height="13" rx="1.2" fill="currentColor" />
+      </svg>
+      <span id="play-label">Play</span>
+    </button>
+
+    <div class="timeline-main">
+      <div class="timeline-meta">
+        <span id="stage-badge" class="stage-pill stage-final">Final</span>
+        <span id="step-text" class="step-text">Step 100 / 100</span>
+      </div>
+      <input id="timeline-slider" class="timeline-slider" type="range" min="0" max="0" step="1" value="0" aria-label="Denoising step" />
+    </div>
+  </section>
+
+  <!-- Standalone dataset attribution (hidden when embedded in host page) -->
+  <div class="dataset-credit panel">Data: <a href="https://huggingface.co/datasets/usm3d/hoho22k_2026_trainval" target="_blank" rel="noopener">HoHo22k</a></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

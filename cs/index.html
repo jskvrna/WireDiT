@@ -53,6 +53,10 @@
 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
 <path d="M4 2h8l4 4v12H4z M12 2v5h4M7 11h6m-6 3h5"/>
 </svg>Článek (PDF)</a>
+<a class="button button-secondary" href="#reconstruction">
+<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+<path d="M10 2.5 17 6.5v7L10 17.5 3 13.5v-7L10 2.5Z M10 10.5 17 6.5 M10 10.5 3 6.5 M10 10.5v7"/>
+</svg>Interaktivní 3D</a>
 <a class="code-link" href="https://huggingface.co/jskvrna/2026_s23dr">Kód</a>
 <span class="pending">arXiv · připravujeme</span>
 </div>
@@ -74,11 +78,13 @@
 <a href="https://fel.cvut.cz/cs/aktualne/novinky/84587-staci-vyfotit-dum-a-ai-dopocita-strechu-doktorandi-fel-cvut-zvitezili-v-prestizni-svetove-soutezi">Přečíst reportáž ČVUT</a>
 </div>
 </div>
-<figure class="pipeline" id="reconstruction">
-<div class="recon-layout"><div class="recon-rail"><strong>Vstupní snímky</strong><div class="recon-photos"></div></div>
-<div class="recon-stage"><canvas tabindex="0" aria-label="Interaktivní 3D rekonstrukce" aria-describedby="recon-help"></canvas><button type="button" class="recon-reset">Obnovit pohled</button></div></div>
-<figcaption id="recon-help">Syntetická scéna. Tažením otáčíte, kolečkem přibližujete. Shift a tažení posouvá pohled. Na dotykové obrazovce dvěma prsty přibližujete i posouváte.</figcaption></figure>
-<script defer src="../viewer.js"></script>
+<figure class="pipeline viewer-embed" id="reconstruction">
+<iframe class="viewer-frame" src="../viewer/?lang=cs" title="Interaktivní 3D prohlížeč rekonstrukcí WireDiT" loading="lazy"></iframe>
+<figcaption class="viewer-caption">
+<span>Interaktivní 3D rekonstrukce pěti skutečných domů z validační sady <a href="https://huggingface.co/datasets/usm3d/hoho22k_2026_trainval" target="_blank" rel="noopener">HoHo22k</a>. Tažením otáčejte, kolečkem nebo dvěma prsty přibližujte a posouvejte 100 kroků difuze.</span>
+<a class="viewer-full" href="../viewer/?lang=cs" target="_blank" rel="noopener">Otevřít na celou obrazovku &#8599;</a>
+</figcaption>
+</figure>
 </section>
 <section class="section" id="findings">
 <h2>Výsledky výzkumu</h2>
@@ -92,48 +98,30 @@
 <h2 id="walk-title">Jak WireDiT rekonstruuje střechu</h2>
 <p>Vstupy pro WireDiT vznikají ze snímků pořízených z ulice. Ze shodných míst na více snímcích se sestaví 3D mračno bodů. Hloubkové mapy doplňují odhad vzdáleností, polohy a orientace kamer určují směr pohledu a segmentace označuje například střechy a okna.</p>
 <div class="walkthrough">
-<figure class="player"><video controls playsinline muted loop preload="none" aria-labelledby="walk-title" poster="../assets/cad034481c0.webp" src="../assets/cad034481c0.mp4"></video></figure>
-<ol>
-<li><h3>Vybrat body z celé scény</h3><p>Model vybere menší vzorek bodů z celé scény a při výběru upřednostní prvky střechy.</p></li>
-<li><h3>Zakódovat scénu</h3><p>Základní část sítě spojí polohy bodů s informacemi ze segmentace a vytvoří kompaktní popis domu.</p></li>
-<li><h3>Odhadnout celkový tvar střechy</h3><p>V první fázi naučený tok po malých krocích posouvá kandidátní body k pravděpodobným rohům střechy. Model také odhadne, které rohy spojuje hrana.</p></li>
-<li><h3>Znovu vybrat body v okolí střechy</h3><p>Zelený obrys vymezuje oblast kolem prvního odhadu. Hustší výběr bodů uvnitř této oblasti zachytí více detailů.</p></li>
-<li><h3>Zpřesnit drátový model</h3><p>Druhá fáze vychází z prvního odhadu. Naučený tok podle hustšího vzorku upraví polohu rohů a model zpřesní jejich spojení.</p></li>
+<figure class="player walkthrough-embed">
+<iframe class="walkthrough-frame" src="../viewer/walkthrough.html?lang=cs" title="Interaktivní 3D průvodce rekonstrukcí WireDiT" loading="lazy"></iframe>
+<figcaption class="viewer-caption">
+<span>Interaktivní 3D průvodce domem z datasetu <a href="https://huggingface.co/datasets/usm3d/hoho22k_2026_trainval" target="_blank" rel="noopener">HoHo22k</a>. Tažením otáčejte, posouvejte lištu fází nebo klikněte na libovolný krok vpravo.</span>
+<a class="viewer-full" href="../viewer/walkthrough.html?lang=cs" target="_blank" rel="noopener">Otevřít na celou obrazovku &#8599;</a>
+</figcaption>
+</figure>
+<ol class="walk-steps">
+<li data-step="1" tabindex="0" role="button"><h3>Vybrat 8 192 bodů z celé scény</h3><p>Model vybere 8 192 bodů z celé pozorované scény a při výběru upřednostní prvky střechy.</p></li>
+<li data-step="2" tabindex="0" role="button"><h3>Zakódovat do 1 024 prostorových kotev</h3><p>Prioritní vzorkování vybere 1 024 kotev, které shromáždí geometrii, barvu i segmentační štítky ze všech 8 192 bodů.</p></li>
+<li data-step="3" tabindex="0" role="button"><h3>Odhadnout celkový tvar střechy</h3><p>Ze 64 počátečních kandidátních vrcholů posouvá první 50krokový tok rohy k vrcholům střechy a určuje, které se spojí hranou.</p></li>
+<li data-step="4" tabindex="0" role="button"><h3>Oříznout a zahustit oblast střechy</h3><p>Zelená rozšířená konvexní obálka (+0,5 m) obepne první odhad a vybere 16 384 hustších bodů kolem střechy, znovu zakódovaných do 1 024 střešních kotev.</p></li>
+<li data-step="5" tabindex="0" role="button"><h3>Zpřesnit drátový model</h3><p>Druhý 50krokový tok naváže na rohy z první fáze, zpřesní jejich polohu podle hustšího vzorku a doladí hrany.</p></li>
 </ol>
 </div>
 </section>
 <section class="section" id="gallery">
 <h2>Galerie rekonstrukcí</h2>
-<p>Animace ukazuje jednotlivé kroky naučeného toku. Oranžový drátový model se pohybuje, protože WireDiT v každém kroku upravuje odhad polohy rohů. Tečky znázorňují pozorované 3D body a modré čáry ukazují referenční střechu pro srovnání.</p>
-<div class="gallery" data-assets="../assets/">
-<figure class="player">
-<video controls playsinline muted loop preload="none" aria-labelledby="scene-title" poster="../assets/01be0610fd5.webp" src="../assets/01be0610fd5.mp4">
+<p>Video začíná u jednoho domu a postupně jich ukáže 64. Oranžové čáry jsou drátové modely střech, které odhadl WireDiT, a tečky znázorňují pozorované 3D body.</p>
+<figure class="pipeline">
+<video class="teaser" controls playsinline muted loop preload="none" aria-label="Rekonstrukce WireDiT, od jednoho domu po 64" poster="../assets/teaser.webp" src="../assets/teaser.mp4">
 </video>
-<figcaption id="scene-title" aria-live="polite">Dům 1 · 01be0610fd5</figcaption>
+<figcaption>Rekonstrukce 64 domů z validační sady <a href="https://huggingface.co/datasets/usm3d/hoho22k_2026_trainval" target="_blank" rel="noopener">HoHo22k</a> pomocí WireDiT. Chcete vidět další? Stáhněte si <a href="https://huggingface.co/jskvrna/2026_s23dr" target="_blank" rel="noopener">kód a natrénované váhy</a> a spusťte WireDiT sami.</figcaption>
 </figure>
-<div class="choices" role="group" aria-label="Výběr rekonstrukce">
-<button type="button" data-id="01be0610fd5" data-label="Dům 1" aria-pressed="true">
-<img alt="" loading="lazy" src="../assets/01be0610fd5.webp">
-<span>Dům 1<small>01be0610fd5</small>
-</span>
-</button>
-<button type="button" data-id="19026555ec3" data-label="Dům 2" aria-pressed="false">
-<img alt="" loading="lazy" src="../assets/19026555ec3.webp">
-<span>Dům 2<small>19026555ec3</small>
-</span>
-</button>
-<button type="button" data-id="b555f8c5fc2" data-label="Dům 3" aria-pressed="false">
-<img alt="" loading="lazy" src="../assets/b555f8c5fc2.webp">
-<span>Dům 3<small>b555f8c5fc2</small>
-</span>
-</button>
-<button type="button" data-id="d7cd1551270" data-label="Dům 4" aria-pressed="false">
-<img alt="" loading="lazy" src="../assets/d7cd1551270.webp">
-<span>Dům 4<small>d7cd1551270</small>
-</span>
-</button>
-</div>
-</div>
 </section>
 <section class="section" id="citation">
 <h2>Jak citovat WireDiT</h2>

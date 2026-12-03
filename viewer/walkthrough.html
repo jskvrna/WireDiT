@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WireDiT — Interactive Pipeline Walkthrough</title>
+  <link rel="stylesheet" href="./walkthrough.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="viewport" aria-label="Interactive 3D Pipeline Viewport"></div>
+
+  <!-- Top floating stage explanation card -->
+  <header id="caption-card" class="caption-card" aria-live="polite">
+    <div class="caption-top">
+      <span id="stage-badge" class="stage-badge">INPUT</span>
+      <h1 id="stage-title" class="stage-title">Full Observed 3D Scene</h1>
+      <span id="stage-metric" class="stage-metric"></span>
+    </div>
+    <p id="stage-sub" class="stage-sub">COLMAP sparse geometry + downsampled depth</p>
+  </header>
+
+  <!-- Centered auto-dismissing orbit hint -->
+  <div id="orbit-hint" class="orbit-hint" aria-hidden="true">
+    <span data-i18n="orbitHint">Drag to rotate · Scroll to zoom</span>
+  </div>
+
+  <!-- Loading & error indicators -->
+  <div id="loading-pill" class="loading-pill" role="status">
+    <span class="spinner" aria-hidden="true"></span>
+    <span id="loading-text" data-i18n="loading">Loading 3D walkthrough…</span>
+  </div>
+  <div id="error-banner" class="error-banner" hidden>
+    <span id="error-text"></span>
+  </div>
+
+  <!-- Bottom floating interactive stage bar -->
+  <section id="walk-bar" class="walk-bar" aria-label="Pipeline stage controls">
+    <div id="legend-row" class="legend-row" hidden>
+      <div id="legend-items" class="legend-items"></div>
+      <button id="btn-reset-cam" class="reset-cam-btn" type="button" hidden data-i18n="resetCam">Reset view</button>
+    </div>
+
+    <div class="controls-row">
+      <button id="btn-play" class="play-btn" type="button" aria-pressed="false" aria-label="Play or pause">
+        <svg id="icon-play" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+          <path d="M4.2 2.8l9.2 5.2-9.2 5.2V2.8z" fill="currentColor" />
+        </svg>
+        <svg id="icon-pause" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" hidden>
+          <rect x="3.5" y="2.8" width="3.2" height="10.4" rx="0.8" fill="currentColor" />
+          <rect x="9.3" y="2.8" width="3.2" height="10.4" rx="0.8" fill="currentColor" />
+        </svg>
+      </button>
+
+      <div class="step-btns">
+        <button id="btn-prev" class="nav-btn" type="button" aria-label="Previous stage" title="Previous stage (←)">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button id="btn-next" class="nav-btn" type="button" aria-label="Next stage" title="Next stage (→)">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="seg-track" class="seg-track" role="slider" tabindex="0" aria-label="Pipeline timeline" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"></div>
+
+      <span id="time-text" class="time-text">00.0 / 30.0 s</span>
+    </div>
+  </section>
+
+  <!-- Standalone dataset attribution (hidden when embedded in host page) -->
+  <div class="dataset-credit">Data: <a href="https://huggingface.co/datasets/usm3d/hoho22k_2026_trainval" target="_blank" rel="noopener">HoHo22k</a></div>
+
+  <script type="module" src="./walkthrough.js"></script>
+</body>
+</html>

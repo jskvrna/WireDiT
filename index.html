@@ -53,6 +53,10 @@
 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
 <path d="M4 2h8l4 4v12H4z M12 2v5h4M7 11h6m-6 3h5"/>
 </svg>Paper (PDF)</a>
+<a class="button button-secondary" href="#reconstruction">
+<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+<path d="M10 2.5 17 6.5v7L10 17.5 3 13.5v-7L10 2.5Z M10 10.5 17 6.5 M10 10.5 3 6.5 M10 10.5v7"/>
+</svg>Interactive 3D</a>
 <a class="code-link" href="https://huggingface.co/jskvrna/2026_s23dr">Code</a>
 <span class="pending">arXiv · coming soon</span>
 </div>
@@ -74,11 +78,13 @@
 <a href="https://cyber.felk.cvut.cz/news/phd-students-win-international-competition-with-ai-for-3d-roof-reconstruction/">Read the story from CTU</a>
 </div>
 </div>
-<figure class="pipeline" id="reconstruction">
-<div class="recon-layout"><div class="recon-rail"><strong>Input views</strong><div class="recon-photos"></div></div>
-<div class="recon-stage"><canvas tabindex="0" aria-label="Interactive 3D reconstruction" aria-describedby="recon-help"></canvas><button type="button" class="recon-reset">Reset view</button></div></div>
-<figcaption id="recon-help">Synthetic scene. Drag to orbit, scroll to zoom, or Shift-drag to pan. On touchscreens, use two fingers to zoom and pan.</figcaption></figure>
-<script defer src="./viewer.js"></script>
+<figure class="pipeline viewer-embed" id="reconstruction">
+<iframe class="viewer-frame" src="./viewer/" title="Interactive 3D WireDiT reconstruction viewer" loading="lazy"></iframe>
+<figcaption class="viewer-caption">
+<span>Interactive 3D reconstruction of five real houses from the <a href="https://huggingface.co/datasets/usm3d/hoho22k_2026_trainval" target="_blank" rel="noopener">HoHo22k</a> validation set. Drag to rotate, scroll or pinch to zoom, and scrub the 100-step denoising timeline.</span>
+<a class="viewer-full" href="./viewer/" target="_blank" rel="noopener">Open fullscreen &#8599;</a>
+</figcaption>
+</figure>
 </section>
 <section class="section" id="findings">
 <h2>Research findings</h2>
@@ -92,48 +98,30 @@
 <h2 id="walk-title">How WireDiT reconstructs a roof</h2>
 <p>Street-level photos provide the inputs to WireDiT. Matching a feature across views locates it in 3D. Depth maps estimate distances, camera poses locate each view, and segmentation labels identify features such as roofs and windows.</p>
 <div class="walkthrough">
-<figure class="player"><video controls playsinline muted loop preload="none" aria-labelledby="walk-title" poster="./assets/cad034481c0.webp" src="./assets/cad034481c0.mp4"></video></figure>
-<ol>
-<li><h3>Subsample the point cloud</h3><p>Select a smaller set of points that covers the scene while giving roof features priority.</p></li>
-<li><h3>Encode the scene</h3><p>The network’s backbone combines point locations and image-derived labels into a compact representation of the house.</p></li>
-<li><h3>Estimate the overall roof</h3><p>The first flow moves candidate corners towards likely roof vertices in a series of small steps. The model predicts which corners connect.</p></li>
-<li><h3>Resample around the roof</h3><p>The green outline marks the crop around the first estimate. Sampling more densely inside it gives the model more detail.</p></li>
-<li><h3>Refine the wireframe</h3><p>Starting from the first estimate, the second flow adjusts the corners using the denser sample and updates their connections.</p></li>
+<figure class="player walkthrough-embed">
+<iframe class="walkthrough-frame" src="./viewer/walkthrough.html" title="Interactive 3D WireDiT pipeline walkthrough" loading="lazy"></iframe>
+<figcaption class="viewer-caption">
+<span>Interactive 3D walkthrough of a house from the <a href="https://huggingface.co/datasets/usm3d/hoho22k_2026_trainval" target="_blank" rel="noopener">HoHo22k</a> dataset. Drag to rotate, scrub the stage bar, or click any step on the right.</span>
+<a class="viewer-full" href="./viewer/walkthrough.html" target="_blank" rel="noopener">Open fullscreen &#8599;</a>
+</figcaption>
+</figure>
+<ol class="walk-steps">
+<li data-step="1" tabindex="0" role="button"><h3>Subsample the point cloud</h3><p>Select 8,192 points from the full observed scene while giving roof features priority.</p></li>
+<li data-step="2" tabindex="0" role="button"><h3>Encode into 1,024 spatial anchors</h3><p>Priority farthest-point sampling picks 1,024 anchor tokens that aggregate geometry, colour, and image-derived labels across all 8,192 points.</p></li>
+<li data-step="3" tabindex="0" role="button"><h3>Estimate the overall roof</h3><p>Starting from 64 initial candidate vertex slots, the first 50-step flow moves corners toward roof vertices and predicts which ones connect.</p></li>
+<li data-step="4" tabindex="0" role="button"><h3>Crop and resample around the roof</h3><p>An inflated green convex hull (+0.5 m) wraps the first estimate and crops 16,384 denser points around the roof, re-encoded into 1,024 roof-focused anchors.</p></li>
+<li data-step="5" tabindex="0" role="button"><h3>Refine the wireframe</h3><p>Seeded from the Stage 1 corners, a second 50-step flow adjusts vertex positions using the denser sample and updates their edges.</p></li>
 </ol>
 </div>
 </section>
 <section class="section" id="gallery">
 <h2>Reconstruction gallery</h2>
-<p>Each animation shows the learned flow one step at a time. The orange wireframe moves as WireDiT updates its estimated corner positions. The dots show the observed 3D points, and the blue lines mark the reference roof for comparison.</p>
-<div class="gallery" data-assets="./assets/">
-<figure class="player">
-<video controls playsinline muted loop preload="none" aria-labelledby="scene-title" poster="./assets/01be0610fd5.webp" src="./assets/01be0610fd5.mp4">
+<p>The video starts with one house and zooms out to 64. The orange lines are the roof wireframes predicted by WireDiT, and the dots are the observed 3D points.</p>
+<figure class="pipeline">
+<video class="teaser" controls playsinline muted loop preload="none" aria-label="WireDiT reconstructions, from one house to 64" poster="./assets/teaser.webp" src="./assets/teaser.mp4">
 </video>
-<figcaption id="scene-title" aria-live="polite">House 1 · 01be0610fd5</figcaption>
+<figcaption>WireDiT reconstructions of 64 houses from the <a href="https://huggingface.co/datasets/usm3d/hoho22k_2026_trainval" target="_blank" rel="noopener">HoHo22k</a> validation set. Want to see more? Download the <a href="https://huggingface.co/jskvrna/2026_s23dr" target="_blank" rel="noopener">code and checkpoints</a> and run WireDiT yourself.</figcaption>
 </figure>
-<div class="choices" role="group" aria-label="Select a reconstruction">
-<button type="button" data-id="01be0610fd5" data-label="House 1" aria-pressed="true">
-<img alt="" loading="lazy" src="./assets/01be0610fd5.webp">
-<span>House 1<small>01be0610fd5</small>
-</span>
-</button>
-<button type="button" data-id="19026555ec3" data-label="House 2" aria-pressed="false">
-<img alt="" loading="lazy" src="./assets/19026555ec3.webp">
-<span>House 2<small>19026555ec3</small>
-</span>
-</button>
-<button type="button" data-id="b555f8c5fc2" data-label="House 3" aria-pressed="false">
-<img alt="" loading="lazy" src="./assets/b555f8c5fc2.webp">
-<span>House 3<small>b555f8c5fc2</small>
-</span>
-</button>
-<button type="button" data-id="d7cd1551270" data-label="House 4" aria-pressed="false">
-<img alt="" loading="lazy" src="./assets/d7cd1551270.webp">
-<span>House 4<small>d7cd1551270</small>
-</span>
-</button>
-</div>
-</div>
 </section>
 <section class="section" id="citation">
 <h2>Cite WireDiT</h2>
