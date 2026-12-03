@@ -780,8 +780,8 @@ function updateLegendUi(legend) {
 }
 
 function updatePlayUi() {
-  dom.iconPlay.hidden = state.playing;
-  dom.iconPause.hidden = !state.playing;
+  dom.iconPlay.toggleAttribute('hidden', state.playing);
+  dom.iconPause.toggleAttribute('hidden', !state.playing);
   dom.btnPlay.setAttribute('aria-pressed', String(state.playing));
 }
 

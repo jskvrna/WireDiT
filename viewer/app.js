@@ -25,7 +25,9 @@ const I18N = {
     colmap: 'COLMAP',
     depth: 'Depth',
     gt: 'Ground Truth',
+    gtShort: 'GT',
     pred: 'Prediction',
+    predShort: 'Pred',
     scenePrefix: 'Scene',
     aiTitle: 'Scene Preview',
     aiGenerated: 'AI Generated',
@@ -54,7 +56,9 @@ const I18N = {
     colmap: 'COLMAP',
     depth: 'Hloubka',
     gt: 'Referenční',
+    gtShort: 'Ref.',
     pred: 'Predikce',
+    predShort: 'Pred.',
     scenePrefix: 'Dům',
     aiTitle: 'Náhled scény',
     aiGenerated: 'Generováno AI',
@@ -708,8 +712,8 @@ function updateTimelineUi() {
   dom.stageBadge.className = `stage-pill ${stageMeta.cls}`;
   dom.stepText.textContent = `${T.stepWord} ${frame.globalStep} / ${traj.totalDenoiseSteps}`;
 
-  dom.iconPlay.hidden = traj.playing;
-  dom.iconPause.hidden = !traj.playing;
+  dom.iconPlay.toggleAttribute('hidden', traj.playing);
+  dom.iconPause.toggleAttribute('hidden', !traj.playing);
   dom.playLabel.textContent = traj.playing ? T.pause : T.play;
   dom.btnPlay.setAttribute('aria-pressed', String(traj.playing));
 }

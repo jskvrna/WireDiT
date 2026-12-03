@@ -100,6 +100,9 @@ body {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: calc(100vw - 28px);
+  text-align: center;
   padding: 10px 18px;
   border-radius: 999px;
   background: rgba(15, 23, 42, 0.72);
@@ -279,6 +282,10 @@ body {
 
 .play-btn:hover {
   background: #1d4ed8;
+}
+
+.play-btn svg[hidden] {
+  display: none;
 }
 
 .step-btns {
