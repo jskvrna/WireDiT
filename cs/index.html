@@ -126,11 +126,11 @@
 </figcaption>
 </figure>
 <ol class="walk-steps">
-<li data-step="1" tabindex="0" role="button"><h3>Vybrat 8 192 bodů z celé scény</h3><p>Model vybere 8 192 bodů z celé pozorované scény a při výběru upřednostní prvky střechy.</p></li>
-<li data-step="2" tabindex="0" role="button"><h3>Zakódovat do 1 024 prostorových kotev</h3><p>Prioritní vzorkování vybere 1 024 kotev, které shromáždí geometrii, barvu i segmentační štítky ze všech 8 192 bodů.</p></li>
-<li data-step="3" tabindex="0" role="button"><h3>Odhadnout celkový tvar střechy</h3><p>Ze 64 počátečních kandidátních vrcholů posouvá první 50krokový tok rohy k vrcholům střechy a určuje, které se spojí hranou.</p></li>
-<li data-step="4" tabindex="0" role="button"><h3>Oříznout a zahustit oblast střechy</h3><p>Zelená rozšířená konvexní obálka (+0,5 m) obepne první odhad a vybere 16 384 hustších bodů kolem střechy, znovu zakódovaných do 1 024 střešních kotev.</p></li>
-<li data-step="5" tabindex="0" role="button"><h3>Zpřesnit drátový model</h3><p>Druhý 50krokový tok naváže na rohy z první fáze, zpřesní jejich polohu podle hustšího vzorku a doladí hrany.</p></li>
+<li data-step="1" tabindex="0" role="button"><h3>Podvzorkovat 8 192 bodů ze scény</h3><p>Model vybere 8 192 bodů z 3D scény budovy a při výběru upřednostní prvky střechy.</p></li>
+<li data-step="2" tabindex="0" role="button"><h3>Zakódovat do 1 024 významných bodů</h3><p>Podvzorkování vybere 1 024 významných bodů ze všech 8 192 a shromáždí v nich geometrii, barvu i segmentační štítky.</p></li>
+<li data-step="3" tabindex="0" role="button"><h3>Odhadnout celkový tvar střechy</h3><p>Ze 64 počátečních kandidátů (vrcholů) posouvá první 50krokový tok vrcholy na správné pozice a určuje, které se spojí hranou.</p></li>
+<li data-step="4" tabindex="0" role="button"><h3>Oříznout konvexní obálkou</h3><p>Zelená rozšířená konvexní obálka (+0,5 m) obepne první odhad a vybere 16 384 bodů střechy, zakódovaných do 1 024 nových významných bodů.</p></li>
+<li data-step="5" tabindex="0" role="button"><h3>Zpřesnit drátový model</h3><p>Druhý 50krokový tok naváže na vrcholy z první fáze, zpřesní jejich polohu podle hustšího vzorku a doladí hrany.</p></li>
 </ol>
 </div>
 </section>

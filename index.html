@@ -126,11 +126,11 @@
 </figcaption>
 </figure>
 <ol class="walk-steps">
-<li data-step="1" tabindex="0" role="button"><h3>Subsample the point cloud</h3><p>Select 8,192 points from the full observed scene while giving roof features priority.</p></li>
+<li data-step="1" tabindex="0" role="button"><h3>Subsample the point cloud</h3><p>Select 8,192 points from the observed 3D scene while giving roof features priority.</p></li>
 <li data-step="2" tabindex="0" role="button"><h3>Encode into 1,024 spatial anchors</h3><p>Priority farthest-point sampling picks 1,024 anchor tokens that aggregate geometry, colour, and image-derived labels across all 8,192 points.</p></li>
-<li data-step="3" tabindex="0" role="button"><h3>Estimate the overall roof</h3><p>Starting from 64 initial candidate vertex slots, the first 50-step flow moves corners toward roof vertices and predicts which ones connect.</p></li>
+<li data-step="3" tabindex="0" role="button"><h3>Estimate the overall roof</h3><p>Starting from 64 initial candidate vertex slots, the first 50-step flow moves vertices into place and predicts which ones connect.</p></li>
 <li data-step="4" tabindex="0" role="button"><h3>Crop and resample around the roof</h3><p>An inflated green convex hull (+0.5 m) wraps the first estimate and crops 16,384 denser points around the roof, re-encoded into 1,024 roof-focused anchors.</p></li>
-<li data-step="5" tabindex="0" role="button"><h3>Refine the wireframe</h3><p>Seeded from the Stage 1 corners, a second 50-step flow adjusts vertex positions using the denser sample and updates their edges.</p></li>
+<li data-step="5" tabindex="0" role="button"><h3>Refine the wireframe</h3><p>Seeded from the Stage 1 vertices, a second 50-step flow adjusts vertex positions using the denser sample and updates their edges.</p></li>
 </ol>
 </div>
 </section>
