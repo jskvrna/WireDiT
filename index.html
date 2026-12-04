@@ -46,7 +46,7 @@
 <img alt="" src="./assets/house.svg"></a>
 <nav aria-label="Page sections">
 <a href="#overview">Overview</a>
-<a href="#findings">Findings</a>
+<a href="#findings">Results</a>
 <a href="#gallery">Gallery</a>
 <a href="#citation">Citation</a>
 </nav>
@@ -93,8 +93,8 @@
 <div class="intro">
 <h2>What can street photos tell us about a roof?</h2>
 <div>
-<p>How long is the roof ridge? How much space is there for solar panels? If the plans are missing, answering those questions can mean paying for a laser scan or sending up a drone. With WireDiT, the starting point is a series of photos taken while walking around the house.</p>
-<p>Each view reveals a different part of the roof. WireDiT uses those clues to estimate its corners and connect them into a <strong>metric 3D wireframe</strong>. The model has real-world scale, so you can measure a ridge in metres or estimate the area of a roof slope in square metres.</p>
+<p>How long is the roof ridge? How much space is there for solar panels? If the plans are missing, answering those questions can mean paying for a laser scan or sending up a drone. With WireDiT, all it takes is around 10 photos taken while walking around the house.</p>
+<p>From street level, parts of the roof are often hidden or never directly visible. Even so, WireDiT is able to reconstruct the full roof shape, estimate its vertices, and connect them into a <strong>metric 3D wireframe</strong>. Because the model has real-world scale, you can measure a ridge in metres or estimate the area of a roof slope in square metres.</p>
 <a href="https://cyber.felk.cvut.cz/news/phd-students-win-international-competition-with-ai-for-3d-roof-reconstruction/">Read the story from CTU</a>
 </div>
 </div>
@@ -107,16 +107,40 @@
 </figure>
 </section>
 <section class="section" id="findings">
-<h2>Research findings</h2>
+<h2>Key results</h2>
 <div class="findings">
-<article class="finding"><h3>Generalizes to unseen houses</h3><p>WireDiT’s strong validation performance carried over to houses held out for the private HoHo test, where it ranked first for both roof structure and corner detection.</p></article>
-<article class="finding"><h3>A roof estimate in seconds</h3><p>Once the scene inputs are ready, WireDiT estimates the roof in a few seconds on a single NVIDIA A100 GPU, bringing reconstruction close to real time.</p></article>
-<article class="finding"><h3>A second pass sharpens the details</h3><p>The first pass finds the overall roof shape. The second uses a denser sample around the roof to place corners and edges more precisely. Chimneys and small windows remain difficult when only a few points capture them.</p></article>
+<article class="finding"><h3>Works on unseen street and aerial scans</h3><p>WireDiT ranks first on unseen houses in the private HoHo benchmark and sets a new state of the art on aerial LiDAR scans in Building3D Tallinn without HoHo-specific preprocessing or second-stage refinement, showing the architecture <strong>generalizes well beyond street photos</strong>. See the <a href="#gallery">gallery below</a> for uncurated reconstructions from the validation set.</p></article>
+<article class="finding"><h3>Fast, coarse-to-fine reconstruction</h3><p>A first pass captures the overall roof layout and a cropped second pass sharpens vertices using denser local points. Even with 100 diffusion steps across both stages, diffusing only a small set of vertex slots keeps full two-stage inference fast, reaching <strong>3.6 scenes per second</strong> on an A100 and 5.1 on an H200.</p></article>
+<article class="finding"><h3>Grounded in real 3D points and roof cues</h3><p>Our ablations show two design choices matter most: <strong>anchoring scene tokens</strong> to real 3D points instead of learned queries, and using roof-specific semantic labels rather than generic object classes. Replacing point anchors drops accuracy sharply, while roof-specific semantics improve both convergence speed and final accuracy.</p></article>
+</div>
+<div class="bench-bar" aria-label="Benchmark comparisons">
+<div class="bench-card">
+<div class="bench-head"><h3>HoHo22k</h3><span>Private test</span></div>
+<table class="bench-table">
+<thead><tr><th>Method</th><th>HSS ↑</th><th>Vertex F1 ↑</th><th>Edge IoU ↑</th></tr></thead>
+<tbody>
+<tr class="ours"><td>WireDiT (ours)</td><td class="best">0.6542</td><td class="best">0.7907</td><td>0.5665</td></tr>
+<tr><td>Hanning et al.</td><td>0.6476</td><td>0.7506</td><td class="best">0.5779</td></tr>
+<tr><td>Khanal</td><td>0.6060</td><td>0.6955</td><td>0.5451</td></tr>
+</tbody>
+</table>
+</div>
+<div class="bench-card">
+<div class="bench-head"><h3>Building3D Tallinn</h3><span>Aerial LiDAR test</span></div>
+<table class="bench-table">
+<thead><tr><th>Method</th><th>WED ↓</th><th>ACO ↓</th><th>Vertex F1 ↑</th><th>Edge F1 ↑</th></tr></thead>
+<tbody>
+<tr class="ours"><td>WireDiT (ours)</td><td class="best">0.216</td><td class="best">0.17 m</td><td class="best">0.90</td><td class="best">0.82</td></tr>
+<tr><td>EdgeDiff+GREO</td><td>0.225</td><td>0.22 m</td><td>0.86</td><td class="best">0.82</td></tr>
+<tr><td>EdgeDiff</td><td>0.255</td><td>0.22 m</td><td>0.84</td><td>0.79</td></tr>
+</tbody>
+</table>
+</div>
 </div>
 </section>
 <section class="section" id="walkthrough">
 <h2 id="walk-title">How WireDiT reconstructs a roof</h2>
-<p>Street-level photos provide the inputs to WireDiT. Matching a feature across views locates it in 3D. Depth maps estimate distances, camera poses locate each view, and segmentation labels identify features such as roofs and windows.</p>
+<p>Street-level photos are first processed by Structure-from-Motion (SfM), monocular depth estimation, and semantic segmentation models, and their combined 3D output is what goes into WireDiT. In the HoHo22k dataset, raw RGB photos are withheld for privacy, so each scene directly provides these preprocessed inputs: a sparse SfM point cloud, camera poses, scale-fitted depth maps, and per-view semantic segmentations (roof-specific Gestalt and ADE20K labels).</p>
 <div class="walkthrough">
 <figure class="player walkthrough-embed">
 <iframe class="walkthrough-frame" src="./viewer/walkthrough.html" title="Interactive 3D WireDiT pipeline walkthrough" loading="lazy"></iframe>
@@ -126,10 +150,10 @@
 </figcaption>
 </figure>
 <ol class="walk-steps">
-<li data-step="1" tabindex="0" role="button"><h3>Subsample the point cloud</h3><p>Select 8,192 points from the observed 3D scene while giving roof features priority.</p></li>
+<li data-step="1" tabindex="0" role="button"><h3>Subsample the point cloud</h3><p>Select 8,192 points from the observed 3D scene while giving roof points priority.</p></li>
 <li data-step="2" tabindex="0" role="button"><h3>Encode into 1,024 spatial anchors</h3><p>Priority farthest-point sampling picks 1,024 anchor tokens that aggregate geometry, colour, and image-derived labels across all 8,192 points.</p></li>
-<li data-step="3" tabindex="0" role="button"><h3>Estimate the overall roof</h3><p>Starting from 64 initial candidate vertex slots, the first 50-step flow moves vertices into place and predicts which ones connect.</p></li>
-<li data-step="4" tabindex="0" role="button"><h3>Crop and resample around the roof</h3><p>An inflated green convex hull (+0.5 m) wraps the first estimate and crops 16,384 denser points around the roof, re-encoded into 1,024 roof-focused anchors.</p></li>
+<li data-step="3" tabindex="0" role="button"><h3>Estimate the overall roof</h3><p>Starting from 64 initial candidate vertex slots, the first 50-step flow moves vertices into place and predicts which ones connect to form edges.</p></li>
+<li data-step="4" tabindex="0" role="button"><h3>Crop and resample around the roof</h3><p>An inflated convex hull (+0.5 m) wraps the first-stage estimate and crops 16,384 denser points around the roof, re-encoded into 1,024 roof-focused anchors.</p></li>
 <li data-step="5" tabindex="0" role="button"><h3>Refine the wireframe</h3><p>Seeded from the Stage 1 vertices, a second 50-step flow adjusts vertex positions using the denser sample and updates their edges.</p></li>
 </ol>
 </div>

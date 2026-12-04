@@ -93,8 +93,8 @@
 <div class="intro">
 <h2>Co o střeše prozradí fotky z ulice?</h2>
 <div>
-<p>Jak dlouhý je hřeben střechy? Kolik místa je na ní pro solární panely? Když chybějí plány, může být potřeba zaplatit za laserové skenování nebo letecké snímkování dronem. WireDiT vychází z fotek, které pořídíte, když dům obejdete pěšky.</p>
-<p>Z každé strany zahlédnete jinou část střechy. WireDiT z těchto vodítek odhadne polohu rohů a propojí je do <strong>metrického 3D drátového modelu</strong>. Ten má skutečné měřítko, takže v něm můžete změřit délku hřebene v metrech nebo odhadnout plochu jedné strany střechy v metrech čtverečních.</p>
+<p>Jak dlouhý je hřeben střechy? Kolik místa je na ní pro solární panely? Když chybějí plány, může být potřeba zaplatit za laserové skenování nebo letecké snímkování dronem. WireDiT si vystačí s přibližně 10 fotkami pořízenými při obejití domu pěšky.</p>
+<p>Ze země je část střechy často zakrytá nebo není vůbec přímo vidět. Přesto dokáže WireDiT zrekonstruovat celý tvar střechy, odhadnout polohu jejích vrcholů a propojit je do <strong>metrického 3D drátového modelu</strong>. Ten má skutečné měřítko, takže v něm můžete změřit délku hřebene v metrech nebo odhadnout plochu jedné strany střechy v metrech čtverečních.</p>
 <a href="https://fel.cvut.cz/cs/aktualne/novinky/84587-staci-vyfotit-dum-a-ai-dopocita-strechu-doktorandi-fel-cvut-zvitezili-v-prestizni-svetove-soutezi">Přečíst reportáž ČVUT</a>
 </div>
 </div>
@@ -107,16 +107,40 @@
 </figure>
 </section>
 <section class="section" id="findings">
-<h2>Výsledky výzkumu</h2>
+<h2>Klíčové výsledky</h2>
 <div class="findings">
-<article class="finding"><h3>Výsledky se potvrzují i na nových domech</h3><p>WireDiT navázal na dobré výsledky z validace i v neveřejném testu HoHo na dosud neviděných domech. Obsadil první místo v rekonstrukci tvaru střechy i v přesnosti určení rohů.</p></article>
-<article class="finding"><h3>Odhad střechy během několika sekund</h3><p>Jakmile jsou vstupy připravené, WireDiT odhadne tvar střechy na jedné grafické kartě NVIDIA A100 během několika sekund. Rekonstrukce se tak blíží práci v reálném čase.</p></article>
-<article class="finding"><h3>Druhý průchod zpřesňuje detaily</h3><p>První průchod zachytí celkový tvar střechy. Druhý využije hustší vzorek bodů v jejím okolí a zpřesní polohu rohů a hran. Komíny a malá okna zůstávají obtížné, zvlášť když je zachycuje jen několik bodů.</p></article>
+<article class="finding"><h3>Funguje na nových uličních i leteckých datech</h3><p>WireDiT obsadil první místo na dosud neviděných domech v neveřejném testu HoHo a dosahuje nejlepších výsledků i na leteckých LiDAR skenech v datasetu Building3D Tallinn bez specifického předzpracování z HoHo a bez druhé fáze zpřesnění, což potvrzuje <strong>dobré zobecnění mimo fotky z ulice</strong>. Nevybírané rekonstrukce z validační sady si můžete prohlédnout v <a href="#gallery">galerii níže</a>.</p></article>
+<article class="finding"><h3>Rychlá dvoufázová rekonstrukce</h3><p>První průchod zachytí celkový tvar střechy a oříznutý druhý průchod zpřesní vrcholy na hustším vzorku bodů. Přestože model používá celkem 100 kroků difuze, pracuje pouze s malou sadou slotů pro vrcholy, takže plná dvoufázová inference dosahuje <strong>3,6 scén za sekundu</strong> na A100 a 5,1 na H200.</p></article>
+<article class="finding"><h3>Opora v reálných 3D bodech a sémantice střech</h3><p>Ablační experimenty ukazují, že rozhodující jsou dva prvky: <strong>ukotvení tokenů scény</strong> do skutečných 3D bodů místo volně učených dotazů a použití sémantických štítků specifických pro střechy místo obecných kategorií objektů. Bez ukotvení do bodů přesnost výrazně klesá, zatímco sémantické štítky střech zlepšují rychlost konvergence i výslednou přesnost.</p></article>
+</div>
+<div class="bench-bar" aria-label="Porovnání na benchmarcích">
+<div class="bench-card">
+<div class="bench-head"><h3>HoHo22k</h3><span>Neveřejný test</span></div>
+<table class="bench-table">
+<thead><tr><th>Metoda</th><th>HSS ↑</th><th>F1 vrcholů ↑</th><th>Edge IoU ↑</th></tr></thead>
+<tbody>
+<tr class="ours"><td>WireDiT (náš)</td><td class="best">0.6542</td><td class="best">0.7907</td><td>0.5665</td></tr>
+<tr><td>Hanning et al.</td><td>0.6476</td><td>0.7506</td><td class="best">0.5779</td></tr>
+<tr><td>Khanal</td><td>0.6060</td><td>0.6955</td><td>0.5451</td></tr>
+</tbody>
+</table>
+</div>
+<div class="bench-card">
+<div class="bench-head"><h3>Building3D Tallinn</h3><span>Letecký LiDAR test</span></div>
+<table class="bench-table">
+<thead><tr><th>Metoda</th><th>WED ↓</th><th>ACO ↓</th><th>F1 vrcholů ↑</th><th>F1 hran ↑</th></tr></thead>
+<tbody>
+<tr class="ours"><td>WireDiT (náš)</td><td class="best">0.216</td><td class="best">0.17 m</td><td class="best">0.90</td><td class="best">0.82</td></tr>
+<tr><td>EdgeDiff+GREO</td><td>0.225</td><td>0.22 m</td><td>0.86</td><td class="best">0.82</td></tr>
+<tr><td>EdgeDiff</td><td>0.255</td><td>0.22 m</td><td>0.84</td><td>0.79</td></tr>
+</tbody>
+</table>
+</div>
 </div>
 </section>
 <section class="section" id="walkthrough">
 <h2 id="walk-title">Jak WireDiT rekonstruuje střechu</h2>
-<p>Vstupy pro WireDiT vznikají ze snímků pořízených z ulice. Ze shodných míst na více snímcích se sestaví 3D mračno bodů. Hloubkové mapy doplňují odhad vzdáleností, polohy a orientace kamer určují směr pohledu a segmentace označuje například střechy a okna.</p>
+<p>Fotky pořízené z ulice nejprve projdou metodou Structure-from-Motion (SfM) a modely pro odhad hloubky a sémantickou segmentaci, a teprve jejich spojený 3D výstup vstupuje do WireDiT. V datasetu HoHo22k nejsou původní RGB fotky z důvodu ochrany soukromí zveřejněny, takže každá scéna přímo obsahuje tyto předzpracované vstupy: řídké SfM mračno bodů, polohy kamer, hloubkové mapy napasované na měřítko a sémantickou segmentaci pro jednotlivé pohledy (štítky Gestalt specifické pro střechy a ADE20K).</p>
 <div class="walkthrough">
 <figure class="player walkthrough-embed">
 <iframe class="walkthrough-frame" src="../viewer/walkthrough.html?lang=cs" title="Interaktivní 3D průvodce rekonstrukcí WireDiT" loading="lazy"></iframe>
@@ -126,10 +150,10 @@
 </figcaption>
 </figure>
 <ol class="walk-steps">
-<li data-step="1" tabindex="0" role="button"><h3>Podvzorkovat 8 192 bodů ze scény</h3><p>Model vybere 8 192 bodů z 3D scény budovy a při výběru upřednostní prvky střechy.</p></li>
+<li data-step="1" tabindex="0" role="button"><h3>Podvzorkovat 8 192 bodů ze scény</h3><p>Model vybere 8 192 bodů z 3D scény budovy a při výběru upřednostní body střechy.</p></li>
 <li data-step="2" tabindex="0" role="button"><h3>Zakódovat do 1 024 významných bodů</h3><p>Podvzorkování vybere 1 024 významných bodů ze všech 8 192 a shromáždí v nich geometrii, barvu i segmentační štítky.</p></li>
 <li data-step="3" tabindex="0" role="button"><h3>Odhadnout celkový tvar střechy</h3><p>Ze 64 počátečních kandidátů (vrcholů) posouvá první 50krokový tok vrcholy na správné pozice a určuje, které se spojí hranou.</p></li>
-<li data-step="4" tabindex="0" role="button"><h3>Oříznout konvexní obálkou</h3><p>Zelená rozšířená konvexní obálka (+0,5 m) obepne první odhad a vybere 16 384 bodů střechy, zakódovaných do 1 024 nových významných bodů.</p></li>
+<li data-step="4" tabindex="0" role="button"><h3>Oříznout konvexní obálkou</h3><p>Rozšířená konvexní obálka (+0,5 m) obepne odhad z první fáze a vybere 16 384 bodů střechy, zakódovaných do 1 024 nových významných bodů.</p></li>
 <li data-step="5" tabindex="0" role="button"><h3>Zpřesnit drátový model</h3><p>Druhý 50krokový tok naváže na vrcholy z první fáze, zpřesní jejich polohu podle hustšího vzorku a doladí hrany.</p></li>
 </ol>
 </div>

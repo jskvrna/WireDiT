@@ -100,7 +100,7 @@ nav a,.lang a {
 .hero h1 {
   font-size:clamp(4rem,8vw,7.5rem);
   line-height:.98;
-  letter-spacing:-.083em;
+  letter-spacing:-.03em;
   margin:0 0 15px;
   font-weight:750;
 }
@@ -290,7 +290,7 @@ h3 {
   border-top:2px solid var(--blue);
   padding-top:18px;
 }
-.finding strong {
+.finding > strong {
   display:block;
   font:600 clamp(1.8rem,3.1vw,2.75rem)/1.2 var(--mono);
   color:var(--blue);
@@ -303,6 +303,84 @@ h3 {
 .finding p {
   margin:0;
   color:var(--muted);
+}
+.finding p strong {
+  color:var(--ink);
+  font-weight:650;
+}
+.bench-bar {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin-top:32px;
+}
+.bench-card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:16px 18px;
+  overflow-x:auto;
+}
+.bench-head {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:10px;
+}
+.bench-head h3 {
+  margin:0;
+  font-size:.96rem;
+}
+.bench-head span {
+  font-size:.76rem;
+  font-weight:650;
+  text-transform:uppercase;
+  letter-spacing:.03em;
+  color:var(--muted);
+}
+.bench-table {
+  width:100%;
+  border-collapse:collapse;
+  font:.84rem/1.45 var(--mono);
+  font-variant-numeric:tabular-nums;
+}
+.bench-table th,
+.bench-table td {
+  padding:6px 8px;
+  text-align:right;
+  white-space:nowrap;
+}
+.bench-table th:first-child,
+.bench-table td:first-child {
+  text-align:left;
+  padding-left:6px;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.bench-table thead th {
+  font-size:.75rem;
+  font-weight:650;
+  color:var(--muted);
+  border-bottom:1px solid var(--line);
+}
+.bench-table tbody tr + tr td {
+  border-top:1px solid #e4eaf3;
+}
+.bench-table tr.ours td {
+  background:#e9efff;
+  font-weight:620;
+}
+.bench-table tr.ours td:first-child {
+  color:var(--blue);
+  font-weight:700;
+  border-radius:5px 0 0 5px;
+}
+.bench-table tr.ours td:last-child {
+  border-radius:0 5px 5px 0;
+}
+.bench-table .best {
+  color:var(--blue);
+  font-weight:700;
 }
 .teaser {
   display:block;
@@ -377,6 +455,9 @@ footer .links {
   }
   .findings {
     gap:17px;
+  }
+  .bench-bar {
+    grid-template-columns:1fr;
   }
   .top {
     gap:18px;
@@ -467,6 +548,10 @@ footer .links {
   padding: 14px 18px;
   border-left: 3px solid var(--blue);
   background: var(--panel);
+}
+#walkthrough > p,
+#gallery > p {
+  max-width: none;
 }
 .walkthrough {
   display: grid;
