@@ -1,6 +1,6 @@
 # WireDiT: A Vertex-Slot Diffusion Transformer for 3D Wireframe Reconstruction
 
-**WACV 2027** · **1st place, CVPR 2026 S23DR Challenge 🏆**
+**WACV 2027**
 
 [Jan Škvrna](https://jskvrna.github.io/), [Miroslav Purkrábek](https://mirapurkrabek.github.io/), [Lukáš Neumann](https://cmp.felk.cvut.cz/~neumann/) · [Visual Recognition Group, CTU in Prague](https://vrg.fel.cvut.cz/)
 
@@ -10,7 +10,23 @@
   <img src="assets/teaser.webp" alt="WireDiT reconstructions, from one house to 64" width="720">
 </p>
 
-Official code of WireDiT: inference and training for roof wireframe reconstruction from street-level photos (HoHo22k) and from airborne LiDAR ([Building3D](#wiredit-on-building3d)). The method won the [S23DR 2026](https://s23dr.github.io/2026/) challenge of the Urban Scene Modelling workshop at CVPR 2026: first on the private test [leaderboard](https://s23dr.github.io/2026/leaderboard.html) with HSS 0.654, ahead of 0.648 for second place.
+Official implementation of the WACV 2027 paper. WireDiT reconstructs a 3D building wireframe from sparse observations (an SfM point cloud, scale-fitted monocular depth, camera poses and semantic segmentations) by conditional vertex-set generation: a flow-matching diffusion transformer denoises 64 vertex slots and predicts which of them are connected. This repository holds the inference and training code and the checkpoints for both benchmarks of the paper, street-level HoHo22k and airborne-LiDAR [Building3D](#wiredit-on-building3d).
+
+## Results 📊
+
+| HoHo22k, private test set | HSS ↑ | Vertex F1 ↑ | Edge IoU ↑ |
+|---|---|---|---|
+| **WireDiT** | **0.6542** | **0.7907** | 0.5665 |
+| Hanning et al. | 0.6476 | 0.7506 | **0.5779** |
+| Khanal | 0.6060 | 0.6955 | 0.5451 |
+
+| Building3D Tallinn, test set | WED ↓ | ACO (m) ↓ | Corner F1 ↑ | Edge F1 ↑ |
+|---|---|---|---|---|
+| **WireDiT** | **0.216** | **0.17** | **0.90** | **0.82** |
+| EdgeDiff+GREO | 0.225 | 0.22 | 0.86 | **0.82** |
+| EdgeDiff | 0.255 | 0.22 | 0.84 | 0.79 |
+
+The HoHo22k private test set is the hidden test set of the [S23DR 2026](https://s23dr.github.io/2026/) challenge at CVPR 2026, which WireDiT won 🏆 ([leaderboard](https://s23dr.github.io/2026/leaderboard.html)).
 
 ## Architecture ⚙️
 
@@ -39,15 +55,15 @@ done
 
 The checkpoints are [release assets](https://github.com/jskvrna/WireDiT/releases), not files in this repository, and belong in the repository root. Mirror: [Google Drive](https://drive.google.com/drive/folders/15EeUVE4ndKmCES2nhlHo7QT5Ww7_lBsp?usp=sharing). The HoHo dataset is gated: accept its terms on the dataset page and run `hf auth login` once.
 
-## Inference 🚀
+## Inference on HoHo22k 🚀
 
 ```bash
 uv run python script.py --sanity --sanity_n 1                             # quick check on validation samples
-uv run python script.py --params params.json --output submission.json    # competition-style inference
+uv run python script.py --params params.json --output submission.json    # full run in the S23DR submission format
 ```
 
 - **Sanity check:** streams the first `--sanity_n` validation samples of `usm3d/hoho22k_2026_trainval` into `cache/` (13 MB for 1; `--sanity_n 0` takes all, 1.9 GB; `--sanity_data_dir` uses a local copy).
-- **Competition path:** reads shards from `/tmp/data`. If that is missing it downloads the gated test set named in `params.json`; pass `--data_dir <dir>` for a local copy.
+- **Full run:** reads shards from `/tmp/data`. If that is missing it downloads the gated test set named in `params.json`; pass `--data_dir <dir>` for a local copy.
 - **Checkpoints:** `--ckpt` and `--stage2_ckpt` (default: the downloaded ones in the repository root).
 - **SLURM:** `sbatch -p <partition> eval.slurm` or `eval_cpu.slurm`.
 - **Output:** `submission.json` with `order_id`, `wf_vertices` and `wf_edges` per sample. A scene whose preprocessing fails gets an empty prediction, and the script exits with code 1.
@@ -61,7 +77,7 @@ Full pipeline on the 170 validation scenes; one sample is a 16-member ensemble w
 | H200 | default | 5.1 | 44 s |
 | H200 | `--batch_samples 8` | 14.8 | 24 s |
 | H200 | exact fp32 | 1.9 | 99 s |
-| H200 | original release (before the speed-up, competition implementation) | 0.39 | 448 s |
+| H200 | original challenge implementation (before the speed-up) | 0.39 | 448 s |
 | A100 40 GB | default | 3.6 | 63 s |
 | A100 40 GB | `--batch_samples 8` | 9.3 | 36 s |
 | CPU, 32 cores (EPYC 7543) | `--device cpu` | 0.09 | 30 min |
@@ -73,7 +89,7 @@ Full pipeline on the 170 validation scenes; one sample is a 16-member ensemble w
 - **`--seed`:** scenes are seeded individually, so a fixed command on a fixed GPU type is bit-reproducible.
 - **`--n_workers`:** preprocessing processes (default: up to 8, about 1 GB of RAM each).
 
-## Training
+## Training on HoHo22k
 
 All training and inference parameters are in the YAML configs. A flag of the same name overrides one. `--resume <ckpt>` continues a run, `--finetune <ckpt>` starts from its weights and `--eval_only <ckpt>` runs the inline evaluation once. The released models were trained on 4 H200 GPUs. Final training took approximately 24 hours and we could see slight improvements (~1-3 percent) in metrics when training for 48 hours and the metrics were still slowly rising.
 
@@ -94,7 +110,7 @@ uv run --group dev pytest
 
 - **Stage-1 cache:** the builder reads the dataset tars from `cache/downloads`, as written by `datasets.load_dataset("usm3d/hoho22k_2026_trainval", cache_dir="cache/")`.
 - **Stage 2:** the same architecture, size (34 M parameters per stage, 68 M in total) and losses as stage 1, with separate weights that do not start from the stage-1 weights. It trains on the 16,384-point hull crops with the slots started at the stage-1 predictions. `test_checkpoint_stage2.pth` is a fine-tune (learning rate 1e-5) of an earlier stage-2 run whose settings were not recorded, and its cache left out scenes by a per-scene score file that is not part of the release.
-- **Excluded scenes:** both S23DR configs skip the scenes in `wrong_train_scenes.json` (`data.exclude_ids`; `null` keeps all). It lists the 154 training scenes on which the released stage-1 model scores HSS 0, rescored for this release. That is more than the 115 scenes removed for the paper, whose original list was not kept.
+- **Excluded scenes:** both HoHo22k configs skip the scenes in `wrong_train_scenes.json` (`data.exclude_ids`; `null` keeps all). It lists the 154 training scenes on which the released stage-1 model scores HSS 0, rescored for this release. That is more than the 115 scenes removed for the paper, whose original list was not kept.
 
 ## WireDiT on Building3D
 
@@ -154,7 +170,7 @@ uv run torchrun --standalone --nproc_per_node=4 train.py --config configs/buildi
 ## License
 
 - **Code:** Apache-2.0 (`LICENSE`), including the Building3D metrics (see above; credit for the benchmark and its metrics goes to the Building3D authors).
-- **S23DR weights** (`test_checkpoint*.pth`): CC BY-NC 4.0, for non-commercial research.
+- **HoHo22k weights** (`test_checkpoint*.pth`): CC BY-NC 4.0, for non-commercial research.
 - **Building3D weights** (`building3d_tallinn.pth`): CC BY-NC-SA 4.0; please cite Building3D (BibTeX in `NOTICE`).
 - **Datasets:** HoHo/S23DR and Building3D are gated and not redistributed here. Each has its own terms (HoHo: the Data License Agreement of the S23DR challenge; Building3D: CC BY-NC-SA 4.0); check them yourself before using the data or the weights. `cache/`, `datasets/`, `dumps/`, `submissions/`, `*.tar` and `submission.json` hold dataset-derived data and are in `.gitignore`. The one dataset-derived file in the repository is `wrong_train_scenes.json` (per scene: id, issue label, HSS and, where manually reviewed, the approximate offset).
 
