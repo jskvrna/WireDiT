@@ -4,4 +4,4 @@
 
 - **Project Page**: https://jskvrna.github.io/WireDiT/ ([Česky](https://jskvrna.github.io/WireDiT/cs/))
 - **Paper (PDF)**: https://jskvrna.github.io/WireDiT/assets/WireDiT.pdf
-- **Code & Checkpoints**: https://huggingface.co/jskvrna/2026_s23dr
+- **Code & Checkpoints**: https://github.com/jskvrna/WireDiT
