@@ -1,0 +1,22 @@
+{
+    "competition_id": "usm3d/S23DR2026",
+    "competition_type": "script",
+    "metric": "custom",
+    "token": "hf_******",
+    "team_id": "xxxxxxxxx_your_team_name_xxxxxxxxxx",
+    "submission_id": "xxxxxxxxx_your_sub_id_xxxxxxxxxx",
+    "submission_id_col": "order_id",
+    "submission_cols": [
+        "order_id",
+        "wf_vertices",
+        "wf_edges"
+    ],
+    "submission_rows": 578,
+    "output_path": "/tmp/model",
+    "submission_repo": "<your submission repo>",
+    "time_limit": 7200,
+    "dataset": "usm3d/hoho22k_2026_test_x_anon",
+    "submission_filenames": [
+        "submission.json"
+    ]
+}

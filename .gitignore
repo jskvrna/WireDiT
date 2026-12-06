@@ -1,0 +1,20 @@
+# Dataset samples are gated and must never be committed: the sanity cache, any shard, predictions.
+cache/
+.cache/
+*.tar
+*.partial
+submission.json
+# Model weights are downloaded from Hugging Face, not stored in this repository.
+*.pth
+# Local environment and job output.
+.venv*/
+__pycache__/
+*.out
+*.err
+# Building3D data, caches, TTA dumps and submissions, training outputs: dataset-derived or large.
+datasets/
+dumps/
+submissions/
+checkpoints*/
+outputs/
+wandb/

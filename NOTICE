@@ -1,0 +1,56 @@
+S23DR 2026 / WireDiT
+Copyright 2026 Jan Skvrna, Visual Recognition Group, Czech Technical University in Prague.
+
+Licensing differs per artefact:
+
+  * SOURCE CODE in this repository is licensed under the Apache License,
+    Version 2.0. See the LICENSE file.
+
+  * MODEL WEIGHTS are not covered by the Apache License:
+    - S23DR/HoHo weights (test_checkpoint*.pth) are licensed under Creative
+      Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0),
+      https://creativecommons.org/licenses/by-nc/4.0/ , for non-commercial
+      academic research and S23DR/HoHo challenge reproducibility.
+    - Building3D weights (building3d_tallinn.pth) are licensed under Creative
+      Commons Attribution-NonCommercial-ShareAlike 4.0 International
+      (CC BY-NC-SA 4.0), https://creativecommons.org/licenses/by-nc-sa/4.0/ .
+      They were trained on the Tallinn subset of Building3D; when using them,
+      cite Building3D:
+        R. Wang, S. Huang, H. Yang. Building3D: An Urban-Scale Dataset and
+        Benchmarks for Learning Roof Structures from Point Clouds. ICCV 2023,
+        pp. 20076-20086.
+
+  * DATASETS are not redistributed here. HoHo/S23DR
+    (usm3d/hoho22k_2026_trainval) and Building3D (Building3D/Building3D) are
+    gated by their own license agreements and must be obtained from their
+    providers under those terms. The one dataset-derived file in this
+    repository, wrong_train_scenes.json, lists the HoHo training scenes that
+    the training configs leave out: per scene its id, an issue label, the HSS
+    and, for manually reviewed scenes, the approximate offset in metres, plus
+    how the scenes were selected.
+
+  * BUILDING3D METRICS: the public Building3D evaluation code
+    (github.com/geospatial-lab/Building3D, eval/ap_calculator.py) is published
+    without a licence, so none of it is redistributed here.
+    building3d/metrics.py is original code, licensed under this repository's
+    Apache License 2.0, that implements the Building3D metrics: corner and
+    edge precision, recall and F1, the average corner offset (ACO), and the
+    wireframe edit distance (WED) as the public evaluator computes it. The
+    upstream evaluator at commit 4fa0108 (2024-04-12) served as the reference
+    for the protocol. Credit for the benchmark and its metrics goes to its
+    authors:
+      R. Wang, S. Huang, H. Yang. Building3D: An Urban-Scale Dataset and
+      Benchmarks for Learning Roof Structures from Point Clouds. ICCV 2023,
+      pp. 20076-20086.
+    The OBJ reader and writer in building3d/data.py are own code following the
+    Building3D wireframe file format.
+
+Building3D BibTeX entry:
+
+  @inproceedings{wang2023building3d,
+    title     = {{Building3D}: An Urban-Scale Dataset and Benchmarks for Learning Roof Structures from Point Clouds},
+    author    = {Wang, Ruisheng and Huang, Shangfeng and Yang, Hongxin},
+    booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision},
+    pages     = {20076--20086},
+    year      = {2023}
+  }

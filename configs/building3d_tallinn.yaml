@@ -1,0 +1,76 @@
+# Building3D Tallinn (released building3d_tallinn.pth): values from that checkpoint's training args.
+# 4 GPUs, batch_size per rank, so the global batch was 4 x 64 = 256. The released weights are the
+# final epoch (no inline evaluation during training: eval.n 0).
+
+paths:
+  cache_dir: datasets/building3d/cache_Tallinn
+  ckpt_dir: checkpoints/building3d_tallinn
+
+data:
+  cache_version: b3d_v2   # python -m building3d.data
+  split: train
+  exclude_ids: null
+
+model:
+  d_model: 256
+  n_heads: 8
+  n_layers: 8
+  d_ff: 1024
+  n_pool: 1024
+  n_encoder_full_layers: 2
+  n_encoder_pool_cross_layers: 1
+  n_encoder_pool_layers: 2
+  k_verts: 64
+  n_pts: 8192
+  pos_enc_dim: 60         # 10 Fourier octaves
+  edge_head_dim: 256      # MLP edge head
+  use_lidar_scalars: true # NIR + intensity
+  sanitize: true
+
+loss:
+  flow_weight: 1.0
+  endpoint_weight: 0.5
+  validity_weight: 0.2
+  edge_weight: 0.4
+  huber_beta: 0.05
+  flow_norm: smooth_l1
+  endpoint_norm: smooth_l1
+  focal_gamma: 2.0
+  focal_alpha: 0.25
+  real_slot_weight: 1.0
+  null_slot_weight: 0.1
+
+train:
+  batch_size: 64
+  lr: 0.00058
+  n_epochs: 1000
+  grad_clip: 1.0
+  amp: bf16
+  compile: true
+  num_workers: 6
+  prefetch_factor: 2
+  jitter_sigma: 0.0
+  point_dropout: 0.1
+  scale_min: 0.9
+  scale_max: 1.1
+  scale_anisotropic: true # per-axis scale varies the roof pitch
+  noise_sigma_xyz: 0.5
+  init_from_scene: true
+  scene_init_jitter: 0.05
+  snapshot_every: 200
+  max_rollbacks: 5
+  rollback_recovery_window: 500
+  rollback_lr_decay: 0.5
+  check_finite_every: 50
+  save_every: 5000
+  log_every: 50
+
+eval:
+  n: 0                    # inline evaluation off, as in the released run; e.g. --eval_n 500 to enable
+  every: 25
+  split: train_val
+  batch_size: 32
+  metric_workers: 8
+  select_metric: b3d_mean_f1  # mean of corner F1 and edge F1 (building3d/metrics.py)
+  n_sample_steps: 50
+  validity_thresh: 0.0

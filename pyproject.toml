@@ -1,0 +1,42 @@
+[project]
+name = "wiredit"
+version = "0.0.0"
+description = "Runtime environment for script.py inference, the Building3D tools and the training scripts"
+requires-python = ">=3.11,<3.14"
+license = "Apache-2.0"  # code only; the weights have their own licences, see NOTICE
+dependencies = [
+    "torch>=2.7",
+    "numpy",
+    "scipy",
+    "pillow",
+    "tqdm",
+    # script.py loads the dataset through a loading script with trust_remote_code=True,
+    # which datasets 4.0 removed.
+    "datasets>=3.6,<4",
+    # data/preprocess.py parses the COLMAP text tokens with Arrow casts (exact, fast).
+    "pyarrow",
+    "webdataset",
+    "pycolmap",
+    "hoho2025",
+    "huggingface_hub",
+    # configs/*.yaml of the training scripts and the cache builder.
+    "pyyaml",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

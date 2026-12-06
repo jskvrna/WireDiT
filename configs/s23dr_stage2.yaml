@@ -1,0 +1,69 @@
+# S23DR stage 2 (released test_checkpoint_stage2.pth): values from that checkpoint's training args.
+# That checkpoint is a fine-tune (lr 1e-5, 1000 epochs) of an earlier stage-2 run whose settings were
+# not recorded; pass --finetune <base checkpoint> to repeat the fine-tune. Global batch 4 x 32.
+
+paths:
+  cache_dir: cache/
+  ckpt_dir: checkpoints/s23dr_stage2
+
+data:
+  cache_variant: v2       # {split}.stage2.v2.shard*.pkl from scripts/precompute_stage2_scenes.py
+  split: train
+  exclude_ids: wrong_train_scenes.json
+
+model:
+  d_model: 320
+  n_heads: 10
+  n_layers: 12
+  d_ff: 1280
+  n_pool: 1024
+  n_encoder_full_layers: 2
+  n_encoder_pool_cross_layers: 1
+  n_encoder_pool_layers: 2
+  k_verts: 64
+  n_pts: 16384            # 8192 COLMAP + 8192 depth points from the hull crop
+  sanitize: false
+
+loss:
+  flow_weight: 1.0
+  endpoint_weight: 0.5
+  validity_weight: 0.2
+  edge_weight: 0.2
+  huber_beta: 0.05
+  flow_norm: smooth_l1
+  endpoint_norm: smooth_l1
+  focal_gamma: 2.0
+  focal_alpha: 0.25
+  real_slot_weight: 1.0
+  null_slot_weight: 0.1
+
+train:
+  batch_size: 32
+  lr: 0.00001
+  n_epochs: 1000
+  grad_clip: 1.0
+  amp: bf16
+  compile: true
+  num_workers: 10
+  prefetch_factor: 2
+  jitter_sigma: 0.0
+  noise_sigma_xyz: 0.5
+  init_from_scene: true
+  scene_init_jitter: 0.05   # stage-2 slots start at the stage-1 vertices plus this jitter
+  snapshot_every: 200
+  max_rollbacks: 5
+  rollback_recovery_window: 500
+  rollback_lr_decay: 0.5
+  check_finite_every: 50
+  save_every: 5000
+  log_every: 50
+
+eval:
+  n: 200
+  every: 5
+  split: validation
+  batch_size: 32
+  metric_workers: 8
+  select_metric: hss
+  n_sample_steps: 20
+  validity_thresh: 0.0

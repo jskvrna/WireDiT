@@ -1,0 +1,935 @@
+{
+  "dataset": "usm3d/hoho22k_2026_trainval",
+  "split": "train",
+  "description": "Training scenes on which the released stage-1 model scores HSS = 0: ground truth that does not match the input, input reconstructions that diverge from it, and scenes whose preprocessing fails.",
+  "selection": {
+    "automatic_screen": "HSS == 0 with test_checkpoint.pth alone (one sample, 50 sampling steps, seed 0) over all 19677 training scenes",
+    "manual_review": "the scenes with an issue other than not_reviewed and preprocessing_failure"
+  },
+  "scenes": [
+    {
+      "order_id": "008052054aa",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "03ecb7d3cf3",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "0555a655534",
+      "issue": "input_reconstruction_divergence",
+      "approximate_offset_m": 700,
+      "hss": 0.0
+    },
+    {
+      "order_id": "0938e7e53ad",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "099cad230c6",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "0be9140c678",
+      "issue": "preprocessing_failure",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "0d061ae23f0",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "0f8fce9666e",
+      "issue": "preprocessing_failure",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "10741a421c0",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "110d5e407b9",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "128a7fb415a",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "13177736b26",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "1635d73bf7d",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "16f8b51554c",
+      "issue": "preprocessing_failure",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "18a760de9ea",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "18d90d03e95",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "1c3f939ad93",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "1ede4c0d52f",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "1ef040e1c91",
+      "issue": "preprocessing_failure",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "209627a5c1a",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "214f17d9cc4",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "21e3cd4b7b8",
+      "issue": "input_reconstruction_divergence",
+      "approximate_offset_m": 900,
+      "hss": 0.0
+    },
+    {
+      "order_id": "22f5499200d",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "266eb64de68",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "269235f770b",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "2758490e558",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "2a11232e22c",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "2a203cf5d35",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "2a878ec47ab",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "2ad3f8328a1",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "2cb43eb2201",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "36c5ee61d71",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "393298e282b",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "395abe6aac7",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "3b36ac5da4c",
+      "issue": "preprocessing_failure",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "3b480496f82",
+      "issue": "preprocessing_failure",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "3d19c7a4ca3",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "3dc2f98bfdd",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "42d17b25fd1",
+      "issue": "preprocessing_failure",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "44e2b719b1e",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "45039819fcc",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "49c9c678216",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "4a7fa170826",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "4cb4ff01619",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "4e5eb5712fa",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "4e988765a6d",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "5077bf42714",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "54e8dccfecf",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "55ed69b2622",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "56f39aa1c01",
+      "issue": "preprocessing_failure",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "56fc6f6f163",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "575963ce814",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "59f249d65c1",
+      "issue": "preprocessing_failure",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "5ae3b651a37",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "5ca1edeed4c",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "5d521223c26",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "5daa76b1c7f",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "5fdd11dfae5",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "6078cf180c2",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "6148b5c9461",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "631eb6d7c03",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "6682b309e9c",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "6c02d2038c0",
+      "issue": "input_reconstruction_divergence",
+      "approximate_offset_m": 900,
+      "hss": 0.0
+    },
+    {
+      "order_id": "6f02ca646be",
+      "issue": "preprocessing_failure",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "71c0ada9b45",
+      "issue": "preprocessing_failure",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "71c595506c8",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "73c8f960c18",
+      "issue": "input_reconstruction_divergence",
+      "approximate_offset_m": 600,
+      "hss": 0.0
+    },
+    {
+      "order_id": "74ccc8fd057",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "756630c8095",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "7a34156a798",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "7ac7af9f59c",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "7c5c9baf483",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "7d320ea76e7",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "7f2ec0ea179",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "823b837b36c",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "82d7600f9a3",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "848161a2900",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "85797868c0f",
+      "issue": "input_reconstruction_divergence",
+      "approximate_offset_m": 500,
+      "hss": 0.0
+    },
+    {
+      "order_id": "86460ad8181",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "8656fde1289",
+      "issue": "preprocessing_failure",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "86783a6bee4",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "88cedf129eb",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "88e5f8f1580",
+      "issue": "preprocessing_failure",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "8dec106b6a6",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "8e335d08ca4",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "8ecf7c58193",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "8ef339fad69",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "8fa55008beb",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "90e09de2301",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "9197acc0b9d",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "95193322d7a",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "954c25e876c",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "98517d5563d",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "98dbdb318e3",
+      "issue": "preprocessing_failure",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "99e717a0148",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "9a0c0635bd7",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "9ad436b7b3d",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "9b6f4b4c35b",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "9be351cbf14",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "9e2a2e51798",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "a04894f2ad1",
+      "issue": "preprocessing_failure",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "a784e125833",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "a84a7ea9220",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "aa7f2d4e081",
+      "issue": "preprocessing_failure",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "aa8cb84d3eb",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "b07977292da",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "b3e33456f0b",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "b7823de373e",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "bac379382d9",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "bd2d9bf67a3",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "c14584a84cd",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "c243d079286",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "c31a2f7f065",
+      "issue": "preprocessing_failure",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "c497170c970",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "c788cd27deb",
+      "issue": "preprocessing_failure",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "c98cc6b1a2c",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "cc50439a488",
+      "issue": "preprocessing_failure",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "cd8e767612b",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "cdf6f2d3b35",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "cfe370f1c87",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "d0bbddf2aad",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "d17917bb279",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "d42b9d432a9",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "d4a72aea80c",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "d53d8857a85",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "d6808cf3d98",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "d6f509d1dd9",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "d7abd08e643",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "d83493bf974",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "d87293651ee",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "da9d4ac9e8e",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "daa1702791a",
+      "issue": "input_reconstruction_divergence",
+      "approximate_offset_m": 500,
+      "hss": 0.0
+    },
+    {
+      "order_id": "dc30ae4b93b",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "dcb12411c14",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "de9ab9cdd5b",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "df906c58a3c",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "e1d88c1a6b1",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "e3870649eb5",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "e44adf0bf4c",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "e5d3eb0a617",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "ea90aed9b98",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "ec11d3cdcf6",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "ecaa81b9711",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "ed6e79df848",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "ee55d8c6493",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "ee6e3adf900",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "efc1238665b",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "f5b1c8fce5e",
+      "issue": "preprocessing_failure",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "f5cc8e29a79",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "f96e694a3a8",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "fb19bc199bb",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "fd12ac33acb",
+      "issue": "preprocessing_failure",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "fe182e28bf1",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    },
+    {
+      "order_id": "fe9a5ca8118",
+      "issue": "not_reviewed",
+      "approximate_offset_m": null,
+      "hss": 0.0
+    }
+  ]
+}
