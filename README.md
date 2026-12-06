@@ -6,13 +6,17 @@
 
 [Project page with an interactive 3D demo](https://jskvrna.github.io/WireDiT/) · [Paper (PDF)](https://jskvrna.github.io/WireDiT/assets/WireDiT.pdf)
 
-![WireDiT reconstructions, from one house to 64](assets/teaser.webp)
+<p align="center">
+  <img src="assets/teaser.webp" alt="WireDiT reconstructions, from one house to 64" width="720">
+</p>
 
 Official code of WireDiT: inference and training for roof wireframe reconstruction from street-level photos (HoHo22k) and from airborne LiDAR ([Building3D](#wiredit-on-building3d)). The method won the [S23DR 2026](https://s23dr.github.io/2026/) challenge of the Urban Scene Modelling workshop at CVPR 2026: first on the private test [leaderboard](https://s23dr.github.io/2026/leaderboard.html) with HSS 0.654, ahead of 0.648 for second place.
 
 ## Architecture ⚙️
 
-![The WireDiT pipeline, from the input point cloud to the refined wireframe](assets/pipeline.webp)
+<p align="center">
+  <img src="assets/pipeline.webp" alt="The WireDiT pipeline, from the input point cloud to the refined wireframe" width="720">
+</p>
 
 WireDiT treats reconstruction as conditional generation of a vertex and edge set: 64 vertex slots, each only a 3D position, are moved onto the wireframe by a flow-matching DiT and edges are predicted as pair-wise binary classification.
 
